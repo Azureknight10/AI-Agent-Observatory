@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Agent Observatory – Project Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050814;
+      --bg-alt: #0b1021;
+      --card: #101426;
+      --accent: #3ea6ff;
+      --accent-soft: rgba(62, 166, 255, 0.1);
+      --accent-strong: rgba(62, 166, 255, 0.35);
+      --text: #f5f7ff;
+      --muted: #9ba3c0;
+      --border: #222842;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: radial-gradient(circle at top, #151c3f 0, #050814 55%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      padding: 16px 22px 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 8, 20, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 20px 30px;
+    }
+
+    .summary {
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .summary strong {
+      color: var(--text);
+    }
+
+    .phase {
+      background: var(--card);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 12px 14px 14px;
+      margin-bottom: 14px;
+    }
+
+    .phase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .phase-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .phase-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .phase-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .tasks {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.82rem;
+    }
+
+    .tasks li {
+      margin: 3px 0;
+      padding-left: 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .tasks input[type="checkbox"] {
+      margin-top: 2px;
+    }
+
+    code {
+      font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.78rem;
+      background: #050814;
+      padding: 1px 4px;
+      border-radius: 4px;
+      border: 1px solid #262d46;
+    }
+
+    .inline-code-block {
+      display: block;
+      margin: 4px 0;
+    }
+
+    .footer-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      margin-left: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI Agent Observatory – Build Tracker</h1>
+    <p>Plan and checkpoints for your AI agent reliability &amp; cost dashboard.</p>
+  </header>
+
+  <main>
+    <section class="summary">
+      <p>
+        <strong>Project goal:</strong> Build an observability platform that tracks reliability, cost, and performance
+        across multiple agentic workflows, suitable as a portfolio piece for data/AI platform roles.
+      </p>
+      <p>
+        <strong>Estimate:</strong> 25–40 hours • <strong>Target:</strong> 2–4 weeks at ~10–15 hours/week.
+      </p>
+    </section>
+
+    <!-- Phase 1 -->
+    <section class="phase">
+      <div class="phase-header">
+        <div class="phase-title">Phase 1: Foundation</div>
+        <div class="phase-meta">6–10 hours</div>
+      </div>
+      <div class="phase-desc">Repo setup, database schema, and basic connectivity.</div>
+      <ul class="tasks">
+        <li><input type="checkbox" /> <span>Create GitHub repo <code>ai-agent-observatory</code></span></li>
+        <li><input type="checkbox" /> <span>Initialize folder structure:</span></li>
+        <li>
+          <span></span>
+          <span class="inline-code-block">
+            <code>
+/backend<br />
+/frontend<br />
+/data<br />
+/docs
+            </code>
+          </span>
+        </li>
+        <li><input type="checkbox" /> <span>Set up Python venv and <code>requirements.txt</code></span></li>
+        <li><input type="checkbox" /> <span>Start Postgres (local or Docker) and create DB</span></li>
+        <li><input type="checkbox" /> <span>Design schema in <code>docs/schema.sql</code> for <code>workflows</code>, <code>runs</code>, <code>steps</code>, <code>models</code></span></li>
+        <li><input type="checkbox" /> <span>Apply schema and test DB connectivity with a simple <code>backend/db.py</code></span></li>
+      </ul>
+    </section>
+
+    <!-- Phase 2 -->
+    <section class="phase">
+      <div class="phase-header">
+        <div class="phase-title">Phase 2: Logging &amp; Data Ingestion</div>
+        <div class="phase-meta">8–12 hours</div>
+      </div>
+      <div class="phase-desc">Create structured logging and seed the database with realistic runs.</div>
+      <ul class="tasks">
+        <li><input type="checkbox" /> <span>Create <code>backend/logger.py</code> with helpers like <code>log_run_start</code>, <code>log_step</code>, <code>log_run_end</code></span></li>
+        <li><input type="checkbox" /> <span>Define JSON log format (run_id, workflow_id, event, step_name, tool, status, tokens, cost, latency_ms, timestamp)</span></li>
+        <li><input type="checkbox" /> <span>Write <code>backend/test_logger.py</code> to insert a few sample runs into DB</span></li>
+        <li><input type="checkbox" /> <span>Create 3 sample workflows in <code>/backend/workflows</code>:
+          DevOps PR Review, Document Q&amp;A, AI Adoption Reporter
+        </span></li>
+        <li><input type="checkbox" /> <span>Simulate 20–30 runs per workflow with randomized success/fail and timing</span></li>
+        <li><input type="checkbox" /> <span>Verify data with SQL queries (counts, avg cost, avg latency per workflow)</span></li>
+      </ul>
+    </section>
+
+    <!-- Phase 3 -->
+    <section class="phase">
+      <div class="phase-header">
+        <div class="phase-title">Phase 3: Metrics &amp; Analysis</div>
+        <div class="phase-meta">8–12 hours</div>
+      </div>
+      <div class="phase-desc">Compute KPIs and generate higher-level insights.</div>
+      <ul class="tasks">
+        <li><input type="checkbox" /> <span>Create <code>backend/metrics.py</code> with functions for overall success rate, avg cost/run, avg latency</span></li>
+        <li><input type="checkbox" /> <span>Implement <code>get_workflow_summary()</code> returning per-workflow stats</span></li>
+        <li><input type="checkbox" /> <span>Test metrics functions in a small script or notebook</span></li>
+        <li><input type="checkbox" /> <span>Create <code>backend/insights_agent.py</code> that:
+          pulls workflow stats and calls an LLM to generate short insights + recommendations
+        </span></li>
+        <li><input type="checkbox" /> <span>Store or log 2–3 insights per workflow for a 7-day window</span></li>
+      </ul>
+    </section>
+
+    <!-- Phase 4 -->
+    <section class="phase">
+      <div class="phase-header">
+        <div class="phase-title">Phase 4: API &amp; Dashboard</div>
+        <div class="phase-meta">6–10 hours</div>
+      </div>
+      <div class="phase-desc">Expose metrics via an API and hook them into the tracker UI.</div>
+      <ul class="tasks">
+        <li><input type="checkbox" /> <span>Create a small REST API (FastAPI/Flask) with endpoints:
+          <code>/api/kpis</code>, <code>/api/workflows</code>, <code>/api/insights</code>
+        </span></li>
+        <li><input type="checkbox" /> <span>Wire endpoints to your metrics and insights functions</span></li>
+        <li><input type="checkbox" /> <span>Update <code>tracker.html</code> to fetch JSON from the API and render:
+          top KPIs, workflows table, insights list
+        </span></li>
+        <li><input type="checkbox" /> <span>Verify dashboard shows live DB data end-to-end</span></li>
+      </ul>
+    </section>
+
+    <!-- Phase 5 -->
+    <section class="phase">
+      <div class="phase-header">
+        <div class="phase-title">Phase 5: Quality, Governance &amp; Docs</div>
+        <div class="phase-meta">7–10 hours</div>
+      </div>
+      <div class="phase-desc">Add data quality checks, documentation, and diagrams.</div>
+      <ul class="tasks">
+        <li><input type="checkbox" /> <span>Add simple data quality rules:
+          flag workflows with success &lt; 85%, cost outliers, and high timeout rates
+        </span></li>
+        <li><input type="checkbox" /> <span>Create <code>docs/data_dictionary.md</code> describing tables and key fields</span></li>
+        <li><input type="checkbox" /> <span>Create a lineage diagram in <code>docs/</code> (workflows → logs → DB → metrics → API → dashboard)</span></li>
+        <li><input type="checkbox" /> <span>Add an architecture diagram (PNG or Mermaid) to <code>docs/</code></span></li>
+        <li><input type="checkbox" /> <span>Write a strong <code>README.md</code> with:
+          overview, setup steps, diagrams, screenshots, and a section mapping to the Lockheed JD
+        </span></li>
+      </ul>
+    </section>
+
+    <!-- Phase 6 -->
+    <section class="phase">
+      <div class="phase-header">
+        <div class="phase-title">Phase 6: Review &amp; Demo</div>
+        <div class="phase-meta">2–4 hours</div>
+      </div>
+      <div class="phase-desc">Final checks and optional video demo.</div>
+      <ul class="tasks">
+        <li><input type="checkbox" /> <span>Run through the system end-to-end:
+          trigger workflows, confirm logs, metrics, insights, and UI refresh
+        </span></li>
+        <li><input type="checkbox" /> <span>Check code quality, config, and that no secrets are committed</span></li>
+        <li><input type="checkbox" /> <span>Take screenshots of the dashboard and insights</span></li>
+        <li><input type="checkbox" /> <span>(Optional) Record a 3–5 minute screen demo and link it in <code>README.md</code></span></li>
+      </ul>
+    </section>
+
+    <section class="footer-note">
+      Use this page as a living checklist. Each time you finish a task, tick the box and commit your changes.
+      Aim for a working v1 first, then iterate on polish <span class="pill">ship &gt; perfect</span>
+    </section>
+  </main>
+</body>
+</html>

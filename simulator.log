@@ -1,0 +1,8 @@
+Starting live traffic simulator...
+Press Ctrl+C to stop.
+{"event": "run_end", "run_id": "run_f1997ae0df25", "workflow_id": "WF-DOC-QA-03", "status": "failed", "total_tokens": 3459, "total_cost": 0.03459, "latency_ms": 6320, "timestamp": "2026-02-28T01:27:39.127917+00:00"}
+{"event": "step_end", "step_id": "step_5180c7188d1b", "run_id": "run_f1997ae0df25", "step_name": "retrieve_context", "tool": "vector_db", "status": "success", "tokens": 1037, "cost": 0.0034590000000000003, "latency_ms": 1264, "timestamp": "2026-02-28T01:27:39.137633+00:00"}
+{"event": "step_end", "step_id": "step_9f6105f86ba4", "run_id": "run_f1997ae0df25", "step_name": "generate_response", "tool": "llm", "status": "failed", "tokens": 2421, "cost": 0.031131000000000002, "latency_ms": 5056, "timestamp": "2026-02-28T01:27:39.144056+00:00"}
+Logged 1 run for WF-DOC-QA-03. Waiting for next event...
+
+Simulator stopped.
