@@ -144,21 +144,6 @@ Future ideas:
 - Deeper traces with span-style timing and per-token latency.[web:16][web:25]  
 - Quality/eval hooks (LLM-as-judge scores, human feedback).[web:12][web:21]  
 
-## 🧱 Project structure (example)
-
-```text
-ai-agent-observatory/
-├── apps/
-│   ├── api/             # Ingest + metrics API
-│   └── dashboard/       # Web UI (tracker.html or SPA)
-├── scripts/
-│   └── traffic_sim/     # Synthetic load generator
-├── db/
-│   ├── schema.sql       # Runs/steps/errors tables
-│   └── migrations/
-├── PROJECT_TRACKER.md   # Build phases & tasks
-└── README.md
-```
 
 This layout mirrors other multi-agent observability repos, with a clear separation between ingest, storage, and UI layers.[web:19][web:23]
 
@@ -166,5 +151,3 @@ This layout mirrors other multi-agent observability repos, with a clear separati
 
 Teams building agents need to see not just “does it respond?” but **how** it behaves in production: which tools it calls, where it gets stuck, how much it costs, and how often it fails.[web:14][web:21][web:24] AI Agent Observatory gives you a compact but realistic slice of that, suitable for local development, demos, and portfolio projects.[cite:3][web:24]
 ```
-
-If you tell me your actual tech choices (Node vs Python, DB, UI stack), I can swap in concrete commands and a real folder tree tailored to your implementation.
